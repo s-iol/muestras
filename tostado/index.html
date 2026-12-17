@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="es-PR">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tostado · Café, desayuno & lunch · 4 locales en San Juan</title>
+<meta name="description" content="Tostado: coffee + breakfast + lunch. Calle Condado, Calle Loíza, Puerta de Tierra y Galería San Patricio. Abierto todos los días de 8am a 3pm.">
+<meta name="theme-color" content="#f3ebdd">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Permanent+Marker&family=Rubik:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>
+  (function () {
+    var q = location.search, r = document.documentElement;
+    if (/[?&]shot=full/.test(q)) r.classList.add('fullshot');
+    if (/[?&]static=1/.test(q) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) r.classList.add('static');
+    r.classList.add('js');
+  })();
+</script>
+</head>
+<body>
+
+<!-- shared SVG defs: ink roughen filter, toast shape, halftone -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="wobble" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <path id="toast" d="M24 2 H66 A6 6 0 0 0 77 5 A6 6 0 0 0 86 11 A6 6 0 0 0 93 19 A6 6 0 0 0 98 29 C97 34 93 37 88 38 V102 C88 107 85 110 80 110 H20 C15 110 12 107 12 102 V38 C6 36 2 31 2 23 C2 11 10 2 24 2 Z"/>
+    <pattern id="dots" width="2.2" height="2.2" patternUnits="userSpaceOnUse">
+      <circle cx="1.1" cy="1.1" r="0.78" fill="#db4d25"/>
+    </pattern>
+    <symbol id="ast" viewBox="0 0 20 20">
+      <g stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M10 2v16M3 6l14 8M17 6L3 14"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="top">
+  <a class="brand" href="#top" aria-label="Tostado, inicio">
+    <svg class="brand__toast" viewBox="-2 -2 108 116" aria-hidden="true">
+      <use href="#toast" fill="#141210"/>
+      <g fill="#141210"><circle cx="91" cy="3" r="1.6"/><circle cx="99" cy="9" r="1.2"/><circle cx="103" cy="17" r="1.5"/><circle cx="104" cy="4" r=".9"/></g>
+      <text x="50" y="72" text-anchor="middle" class="brand__t">TOST</text>
+      <text x="48" y="101" text-anchor="middle" class="brand__t">ADO*</text>
+    </svg>
+    <span class="brand__tag">Coffee + Breakfast<br>+ Lunch</span>
+  </a>
+  <nav class="nav__links" aria-label="Secciones">
+    <a href="#locales">Locales</a>
+    <a href="#cold">Cold brew</a>
+    <a href="#dibujos">Dibujos</a>
+    <a href="#cartelera">La Cartelera</a>
+    <a href="#horario">Horario</a>
+  </nav>
+  <a class="status-pill" href="#horario"><i class="dot" data-dot></i><span data-status-short>Abierto todos los días 8am–3pm</span></a>
+  <a class="btn btn--ink btn--sm nav__call" href="tel:+17877278005">Llamar</a>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero paper">
+  <div class="hero__grid">
+    <div class="hero__copy">
+      <p class="hero__kicker"><svg class="ast"><use href="#ast"/></svg> San Juan y Guaynabo · 4 locales · todos los días</p>
+      <h1 class="hero__title" aria-label="Café, desayuno y lunch.">
+        <span class="ghost" aria-hidden="true"><span>CAFÉ,</span><span>DESAYUNO</span><span>&amp; LUNCH.</span></span>
+        <span class="ink" aria-hidden="true">
+          <span class="pull" style="--d:.15s">CAFÉ,</span>
+          <span class="pull" style="--d:.32s">DESAYUNO</span>
+          <span class="pull" style="--d:.49s"><em>&amp;</em> LUNCH.</span>
+        </span>
+      </h1>
+      <p class="hero__lead">Cuatro Tostados, de Puerta de Tierra a San Patricio, abiertos <strong>todos los días de 8am a 3pm</strong>. Café, desayuno, lunch y, si te sientas un rato, un dibujo saliendo en la mesa de al lado.</p>
+      <div class="hero__ctas">
+        <a class="btn btn--ink" href="#locales">Busca tu Tostado <span class="arr">→</span></a>
+        <a class="btn btn--line" href="tel:+17877278005">787-727-8005</a>
+      </div>
+    </div>
+
+    <div class="hero__art">
+      <div class="stamp" aria-hidden="true"><span>Todos los días</span><b>8–3</b></div>
+      <svg class="toastwin" viewBox="-6 -6 120 128" role="img" aria-label="Interior de Tostado en Galería San Patricio: barra de madera y lámparas cálidas, enmarcado en la forma de su logo, una tostada mordida.">
+        <defs>
+          <clipPath id="toastClip"><use href="#toast"/></clipPath>
+        </defs>
+        <use href="#toast" class="toastwin__offset" fill="url(#dots)"/>
+        <g clip-path="url(#toastClip)" class="toastwin__photo">
+          <image href="img/san-patricio.jpg" x="-4" y="-6" width="112" height="124" preserveAspectRatio="xMidYMid slice"/>
+        </g>
+        <path d="M24 2 H66 A6 6 0 0 0 77 5 A6 6 0 0 0 86 11 A6 6 0 0 0 93 19 A6 6 0 0 0 98 29 C97 34 93 37 88 38 V102 C88 107 85 110 80 110 H20 C15 110 12 107 12 102 V38 C6 36 2 31 2 23 C2 11 10 2 24 2 Z" class="toastwin__line draw-line" fill="none" stroke="#141210" stroke-width=".9" pathLength="1" filter="url(#wobble)"/>
+        <g class="toastwin__crumbs" fill="#141210"><circle cx="86" cy="3" r=".9"/><circle cx="93" cy="8" r=".7"/><circle cx="97" cy="15" r=".8"/><circle cx="99" cy="5" r=".5"/></g>
+      </svg>
+      <div class="glass hero__card">
+        <p class="hero__status"><i class="dot" data-dot></i><span data-state-word>Abierto todos los días</span></p>
+        <p class="hero__cardsub"><span data-state-detail>8am–3pm</span><span class="hide-sm"> · los 4 locales</span></p>
+      </div>
+      <p class="marker hero__note" aria-hidden="true">Galería San Patricio
+        <svg viewBox="0 0 80 40"><path d="M4 6 C30 4 52 14 66 32 M66 32 l-14 -3 M66 32 l1 -14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" pathLength="1" class="draw-line"/></svg>
+      </p>
+      <!-- hand-drawn cup: draws itself -->
+      <svg class="cup draw" viewBox="0 0 300 300" aria-hidden="true">
+        <g fill="none" stroke="#141210" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#wobble)">
+          <path pathLength="1" style="--i:0" d="M40 238 C40 220 260 220 260 238 C260 258 40 258 40 238 Z" class="fill-paper"/>
+          <path pathLength="1" style="--i:1" d="M96 236 C96 227 204 227 204 236"/>
+          <path pathLength="1" style="--i:2" d="M70 122 C72 170 80 204 102 222 C124 238 176 238 198 222 C220 204 228 170 230 122" class="fill-paper"/>
+          <path pathLength="1" style="--i:3" d="M70 122 C70 104 230 104 230 122 C230 140 70 140 70 122 Z"/>
+          <path pathLength="1" style="--i:4" d="M84 123 C92 112 208 112 216 123 C208 132 92 132 84 123"/>
+          <path pathLength="1" style="--i:5" d="M150 116 C138 114 136 124 150 129 C164 124 162 114 150 116"/>
+          <path pathLength="1" style="--i:6" d="M228 142 C266 134 272 182 234 194 M229 156 C252 154 254 176 232 182"/>
+          <path pathLength="1" style="--i:7" d="M206 150 L198 204 M216 146 L209 196 M196 156 L190 212"/>
+          <path pathLength="1" style="--i:8" d="M118 92 C104 76 132 64 118 44 M150 96 C136 76 166 60 150 34 M182 92 C168 76 196 64 182 48" stroke="#db4d25"/>
+          <path pathLength="1" style="--i:9" d="M50 246 C90 262 212 262 252 246"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <ul class="hero__strip" aria-label="Los cuatro locales">
+    <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Tostado%20Puerta%20de%20Tierra%20San%20Juan" target="_blank" rel="noopener"><svg class="ast"><use href="#ast"/></svg>Puerta de Tierra</a></li>
+    <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Tostado%20Calle%20Condado%20San%20Juan" target="_blank" rel="noopener"><svg class="ast"><use href="#ast"/></svg>Calle Condado</a></li>
+    <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Tostado%20Calle%20Lo%C3%ADza%20San%20Juan" target="_blank" rel="noopener"><svg class="ast"><use href="#ast"/></svg>Calle Loíza</a></li>
+    <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Tostado%20Galer%C3%ADa%20San%20Patricio%20Guaynabo" target="_blank" rel="noopener"><svg class="ast"><use href="#ast"/></svg>Galería San Patricio</a></li>
+  </ul>
+</section>
+
+<!-- ============ LOCALES (main feature) ============ -->
+<section class="locs paper" id="locales">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <h2 class="h2">Cuatro Tostados.<br><span class="verm">Escoge el tuyo.</span></h2>
+      <p class="sec-lead">Mismo horario en los cuatro: <strong>8am a 3pm, todos los días</strong>. Toca “Cómo llegar” y te lo abrimos en Google Maps.</p>
+    </header>
+
+    <div class="locs__grid">
+      <div class="locs__mapwrap">
+        <svg class="map" viewBox="0 0 520 420" role="img" aria-label="Mapa dibujado a mano de los cuatro Tostados: Puerta de Tierra, Calle Condado, Calle Loíza y Galería San Patricio. No está a escala.">
+          <g fill="none" stroke="#141210" stroke-linecap="round" stroke-linejoin="round" filter="url(#wobble)">
+            <path class="map__sea" stroke-width="2" d="M10 52 c18 -10 36 10 54 0 s36 10 54 0 s36 10 54 0 s36 10 54 0 s36 10 54 0 s36 10 54 0 s36 10 54 0 s36 10 54 0 s36 10 54 0"/>
+            <path class="map__sea" stroke-width="2" d="M40 74 c18 -10 36 10 54 0 s36 10 54 0 s36 10 54 0 M330 74 c18 -10 36 10 54 0 s36 10 54 0"/>
+            <path class="map__route-bg" stroke="#141210" stroke-width="16" d="M66 150 H196 C236 150 250 196 292 196 H396 C432 196 440 226 440 262 V292 C440 330 404 346 368 346 H300"/>
+            <path class="map__route" stroke="#db4d25" stroke-width="9" pathLength="1" d="M66 150 H196 C236 150 250 196 292 196 H396 C432 196 440 226 440 262 V292 C440 330 404 346 368 346 H300"/>
+          </g>
+          <text class="map__sea-label marker" x="262" y="34" text-anchor="middle">Atlántico</text>
+          <g class="map__stops">
+            <g class="stop" data-stop="2" transform="translate(196 150)"><circle r="15" class="stop__o"/><circle r="6" class="stop__i"/><text y="-28" text-anchor="middle">Calle Condado</text></g>
+            <g class="stop" data-stop="3" transform="translate(396 196)"><circle r="15" class="stop__o"/><circle r="6" class="stop__i"/><text y="-28" text-anchor="middle">Calle Loíza</text></g>
+            <g class="stop" data-stop="1" transform="translate(66 150)"><circle r="15" class="stop__o"/><circle r="6" class="stop__i"/><text y="44" text-anchor="middle">Puerta de</text><text y="66" text-anchor="middle">Tierra</text></g>
+            <g class="stop" data-stop="4" transform="translate(300 346)"><circle r="15" class="stop__o"/><circle r="6" class="stop__i"/><text x="-28" y="7" text-anchor="end">Galería</text><text x="-28" y="29" text-anchor="end">San Patricio</text></g>
+          </g>
+          <text class="map__note marker" x="510" y="410" text-anchor="end">dibujado a mano · no a escala</text>
+        </svg>
+      </div>
+
+      <ol class="loclist">
+
+        <li class="loc reveal" data-loc="1">
+          <div class="loc__num">01</div>
+          <div class="loc__body">
+            <h3 class="loc__name">Puerta de Tierra</h3>
+            <p class="loc__desc">Entre el Viejo San Juan y el Condado.</p>
+            <p class="loc__line"><i class="dot" data-dot></i><span data-status-short>8am–3pm</span></p>
+            <a class="loc__go" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Tostado%20Puerta%20de%20Tierra%20San%20Juan">Cómo llegar <span class="arr">→</span></a>
+          </div>
+          <svg class="loc__art draw" viewBox="0 0 220 300" aria-hidden="true">
+            <g fill="none" stroke="#141210" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#wobble)">
+              <path pathLength="1" style="--i:0" d="M44 56 L176 56 L170 38 L50 38 Z"/>
+              <path pathLength="1" style="--i:1" d="M62 38 C66 22 154 22 158 38"/>
+              <path pathLength="1" style="--i:2" d="M50 58 L70 272 C72 284 148 284 150 272 L170 58"/>
+              <path pathLength="1" style="--i:3" d="M58 128 L162 128 L156 196 L64 196 Z" stroke="#db4d25"/>
+              <path pathLength="1" style="--i:4" d="M110 142 V182 M93 152 L127 172 M127 152 L93 172"/>
+            </g>
+          </svg>
+        </li>
+        <li class="loc reveal" data-loc="2">
+          <div class="loc__num">02</div>
+          <div class="loc__body">
+            <h3 class="loc__name">Calle Condado</h3>
+            <p class="loc__line"><i class="dot" data-dot></i><span data-status-short>8am–3pm</span></p>
+            <a class="loc__go" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Tostado%20Calle%20Condado%20San%20Juan">Cómo llegar <span class="arr">→</span></a>
+          </div>
+          <svg class="loc__art draw" viewBox="0 0 300 300" aria-hidden="true">
+            <g fill="none" stroke="#141210" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#wobble)">
+              <path pathLength="1" style="--i:0" d="M40 238 C40 220 260 220 260 238 C260 258 40 258 40 238 Z"/>
+              <path pathLength="1" style="--i:1" d="M70 122 C72 170 80 204 102 222 C124 238 176 238 198 222 C220 204 228 170 230 122"/>
+              <path pathLength="1" style="--i:2" d="M70 122 C70 104 230 104 230 122 C230 140 70 140 70 122 Z"/>
+              <path pathLength="1" style="--i:3" d="M228 142 C266 134 272 182 234 194"/>
+              <path pathLength="1" style="--i:4" d="M118 92 C104 76 132 64 118 44 M150 96 C136 76 166 60 150 34 M182 92 C168 76 196 64 182 48" stroke="#db4d25"/>
+            </g>
+          </svg>
+        </li>
+
+        <li class="loc loc--photo reveal" data-loc="3">
+          <div class="loc__num">03</div>
+          <div class="loc__body">
+            <h3 class="loc__name">Calle Loíza</h3>
+            <p class="loc__desc">La del edificio pintado de colores. Aquí se monta La Cartelera.</p>
+            <p class="loc__line"><i class="dot" data-dot></i><span data-status-short>8am–3pm</span></p>
+            <a class="loc__go" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Tostado%20Calle%20Lo%C3%ADza%20San%20Juan">Cómo llegar <span class="arr">→</span></a>
+          </div>
+          <figure class="loc__photo"><img src="img/calle-loiza.jpg" alt="Edificio de Calle Loíza pintado con franjas diagonales de colores bajo un cielo azul" loading="lazy" width="1440" height="1920"></figure>
+        </li>
+
+        <li class="loc loc--photo reveal" data-loc="4">
+          <div class="loc__num">04</div>
+          <div class="loc__body">
+            <h3 class="loc__name">Galería San Patricio</h3>
+            <p class="loc__desc">Barra de madera y luz cálida, adentro de la galería.</p>
+            <p class="loc__line"><i class="dot" data-dot></i><span data-status-short>8am–3pm</span></p>
+            <a class="loc__go" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Tostado%20Galer%C3%ADa%20San%20Patricio%20Guaynabo">Cómo llegar <span class="arr">→</span></a>
+          </div>
+          <figure class="loc__photo"><img src="img/san-patricio.jpg" alt="Barra de Tostado en Galería San Patricio con lámparas colgantes y repisas de madera" loading="lazy" width="1080" height="1920" style="object-position:50% 78%"></figure>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COLD, SMOOTH & TASTY ============ -->
+<section class="cold" id="cold">
+  <div class="wrap cold__grid">
+    <div class="cold__copy">
+      <h2 class="cold__title" aria-label="Cold, smooth and tasty.">
+        <span class="stampw" style="--i:0">COLD,</span>
+        <span class="stampw" style="--i:1">SMOOTH</span>
+        <span class="stampw" style="--i:2"><em>&amp;</em> TASTY.</span>
+      </h2>
+      <p class="cold__lead reveal">Así le dicen a su cold brew, y así mismo es: frío, suave y sabroso. Pa' cuando el sol de San Juan no perdona.</p>
+      <a class="btn btn--ink reveal" href="#locales">Pídelo en cualquiera de los 4 <span class="arr">→</span></a>
+    </div>
+    <figure class="cold__photo reveal">
+      <div class="cold__halftone" aria-hidden="true"></div>
+      <img src="img/trago-frio.jpg" alt="Bebida fría anaranjada con hielo, menta y una rueda de limón" loading="lazy" width="1255" height="1674">
+      <p class="marker cold__tag cold__tag--a" aria-hidden="true">menta</p>
+      <p class="marker cold__tag cold__tag--b" aria-hidden="true">limón</p>
+      <svg class="cold__arrows" viewBox="0 0 400 520" aria-hidden="true">
+        <g fill="none" stroke="#141210" stroke-width="2.6" stroke-linecap="round" class="draw">
+          <path pathLength="1" style="--i:0" d="M330 70 C318 92 306 110 286 128 M286 128 l4 -14 M286 128 l14 -2"/>
+          <path pathLength="1" style="--i:1" d="M60 70 C78 92 98 110 118 128 M118 128 l-14 -2 M118 128 l-4 -14"/>
+        </g>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ DIBUJOS ============ -->
+<section class="draws kraft" id="dibujos">
+  <div class="wrap">
+    <header class="sec-head sec-head--split reveal">
+      <h2 class="h2">Aquí el café<br>también <span class="verm">se dibuja.</span></h2>
+      <p class="sec-lead">Tazas desarmadas, un juey en la repisa, una taza sobre una página vieja. Los dibujos salen en la mesa, entre café y café, y terminan en <a href="https://www.instagram.com/tostadopr/" target="_blank" rel="noopener">@tostadopr</a>.</p>
+    </header>
+
+    <div class="wall">
+      <figure class="pin pin--a wipe">
+        <img src="img/dibujo-tostada.jpg" alt="Dibujo en tinta de una taza desarmada en piezas, dentro del contorno blanco de una tostada mordida" loading="lazy" width="1440" height="1920">
+        <figcaption class="marker">La taza desarmada, dentro de la tostada</figcaption>
+      </figure>
+      <figure class="pin pin--b wipe">
+        <img src="img/dibujo-libro.jpg" alt="Taza dibujada en tinta azul sobre una página de libro, al lado de un letrero que dice Pan + Café" loading="lazy" width="1440" height="1920">
+        <figcaption class="marker">Tinta azul sobre página de libro</figcaption>
+      </figure>
+      <figure class="pin pin--c wipe">
+        <img src="img/dibujo-juey.jpg" alt="Mano sosteniendo un dibujo de un juey azul en una repisa de madera, frente a las repisas reales" loading="lazy" width="1440" height="1920">
+        <figcaption class="marker">El juey de la repisa</figcaption>
+      </figure>
+      <figure class="pin pin--d wipe">
+        <img src="img/dibujo-juey-proceso.jpg" alt="El dibujo del juey en proceso, con marcadores de colores y un café al lado" loading="lazy" width="640" height="1136">
+        <figcaption class="marker">En proceso</figcaption>
+      </figure>
+      <figure class="pin pin--e wipe">
+        <img src="img/dibujo-taza-proceso.jpg" alt="Boceto de taza, plato y cuchara sobre papel artesanal, con marcadores en la mesa" loading="lazy" width="640" height="1136">
+        <figcaption class="marker">Primero el boceto</figcaption>
+      </figure>
+      <figure class="pin pin--f wipe">
+        <img src="img/dibujo-marcador.jpg" alt="Marcador azul firmando sobre una página de libro" loading="lazy" width="640" height="1136">
+        <figcaption class="marker">Y la firma</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LA CARTELERA ============ -->
+<section class="cart" id="cartelera">
+  <div class="wrap cart__grid">
+    <header class="cart__head">
+      <p class="cart__where reveal"><svg class="ast"><use href="#ast"/></svg> En Tostado Calle Loíza</p>
+      <h2 class="cart__title reveal">La Cartelera</h2>
+    </header>
+    <div class="cart__copy">
+      <p class="cart__lead reveal">Un mercado de afiches y gráfica impresa: <strong>40 artistas</strong>, papel y tinta, en el edificio pintado de Calle Loíza.</p>
+      <p class="cart__p reveal">La tercera edición fue dedicada a José Rosa, con un ciclo de conferencias y dos días de bazar de arte. ¿La próxima? Pendiente a <a href="https://www.instagram.com/tostadopr/" target="_blank" rel="noopener">@tostadopr</a>.</p>
+      <figure class="cart__half reveal">
+        <img src="img/cartelera-halftone.jpg" alt="Retrato impreso en trama de puntos, colgado junto a otros grabados en La Cartelera" loading="lazy" width="640" height="1136">
+      </figure>
+    </div>
+    <figure class="cart__poster pullprint">
+      <div class="pullprint__sheet">
+        <img src="img/cartelera-3.jpg" alt="Afiche de La Cartelera 3, dedicada a José Rosa: rostro en blanco y negro sobre fondo bermellón con marco verde, Tostado Calle Loíza" loading="lazy" width="1260" height="1654">
+      </div>
+      <div class="pullprint__blade" aria-hidden="true"></div>
+      <figcaption>La Cartelera · 3 — afiche de la edición dedicada a José Rosa</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ HORARIO ============ -->
+<section class="hours paper" id="horario">
+  <div class="wrap hours__grid">
+    <svg class="clock draw" viewBox="0 0 320 320" role="img" aria-label="Reloj dibujado: abierto de 8 de la mañana a 3 de la tarde">
+      <g filter="url(#wobble)">
+        <path class="clock__arc" pathLength="1" d="" fill="none" stroke="#db4d25" stroke-width="30" stroke-linecap="butt" style="--i:2"/>
+        <circle cx="160" cy="160" r="128" fill="none" stroke="#141210" stroke-width="4" pathLength="1" style="--i:0"/>
+        <circle cx="160" cy="160" r="140" fill="none" stroke="#141210" stroke-width="2" pathLength="1" style="--i:1"/>
+        <g class="clock__ticks" stroke="#141210" stroke-width="4" stroke-linecap="round"></g>
+      </g>
+      <g class="clock__nums"></g>
+      <g class="clock__hand">
+        <line x1="160" y1="160" x2="160" y2="78" stroke="#141210" stroke-width="7" stroke-linecap="round"/>
+      </g>
+      <g class="clock__min">
+        <line x1="160" y1="160" x2="160" y2="52" stroke="#141210" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+      <circle cx="160" cy="160" r="9" fill="#141210"/>
+    </svg>
+
+    <div class="hours__copy">
+      <h2 class="h2 reveal">De 8 a 3.<br><span class="verm">Todos los días.</span></h2>
+      <p class="hours__now reveal"><i class="dot" data-dot></i><span><b data-state-word>Abierto todos los días</b> <span class="hours__detail" data-state-detail>8am–3pm</span></span></p>
+      <p class="hours__time reveal" data-clock-text>Hora de San Juan</p>
+      <ul class="week reveal" aria-label="Horario de la semana">
+        <li data-day="1"><b>L</b><span>8–3</span></li>
+        <li data-day="2"><b>M</b><span>8–3</span></li>
+        <li data-day="3"><b>M</b><span>8–3</span></li>
+        <li data-day="4"><b>J</b><span>8–3</span></li>
+        <li data-day="5"><b>V</b><span>8–3</span></li>
+        <li data-day="6"><b>S</b><span>8–3</span></li>
+        <li data-day="0"><b>D</b><span>8–3</span></li>
+      </ul>
+      <p class="hours__same reveal">Mismo horario en Calle Condado, Calle Loíza, Puerta de Tierra y Galería San Patricio.</p>
+      <div class="hours__ctas reveal">
+        <a class="btn btn--ink" href="tel:+17877278005">Llamar 787-727-8005</a>
+        <a class="btn btn--line" href="mailto:tostado.pr@gmail.com">tostado.pr@gmail.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INSTAGRAM ============ -->
+<section class="ig kraft" id="ig">
+  <div class="wrap ig__head reveal">
+    <h2 class="ig__handle"><a href="https://www.instagram.com/tostadopr/" target="_blank" rel="noopener">@tostadopr</a></h2>
+    <p class="sec-lead">Dibujos, carteles, el podcast y lo que pase en la barra.</p>
+    <a class="btn btn--line" href="https://www.instagram.com/tostadopr/" target="_blank" rel="noopener">Seguir en Instagram <span class="arr">↗</span></a>
+  </div>
+  <div class="strip" aria-label="Fotos de @tostadopr">
+    <div class="strip__track">
+      <img src="img/cold-smooth.jpg" alt="Gráfica de Tostado: Cold, smooth & tasty." loading="lazy" width="1080" height="1440">
+      <img src="img/calle-loiza.jpg" alt="Edificio pintado de Calle Loíza" loading="lazy" width="1440" height="1920">
+      <img src="img/dibujo-libro.jpg" alt="Dibujo de taza en tinta azul" loading="lazy" width="1440" height="1920">
+      <img src="img/trago-frio.jpg" alt="Bebida fría con menta y limón" loading="lazy" width="1255" height="1674">
+      <img src="img/cartelera-3.jpg" alt="Afiche de La Cartelera 3" loading="lazy" width="1260" height="1654">
+      <img src="img/san-patricio.jpg" alt="Barra de Galería San Patricio" loading="lazy" width="1080" height="1920">
+      <img src="img/dibujo-juey.jpg" alt="Dibujo del juey" loading="lazy" width="1440" height="1920">
+      <img src="img/cartelera-halftone.jpg" alt="Grabado en trama de puntos" loading="lazy" width="640" height="1136">
+      <!-- duplicate set for seamless loop -->
+      <img src="img/cold-smooth.jpg" alt="" aria-hidden="true" loading="lazy" width="1080" height="1440">
+      <img src="img/calle-loiza.jpg" alt="" aria-hidden="true" loading="lazy" width="1440" height="1920">
+      <img src="img/dibujo-libro.jpg" alt="" aria-hidden="true" loading="lazy" width="1440" height="1920">
+      <img src="img/trago-frio.jpg" alt="" aria-hidden="true" loading="lazy" width="1255" height="1674">
+      <img src="img/cartelera-3.jpg" alt="" aria-hidden="true" loading="lazy" width="1260" height="1654">
+      <img src="img/san-patricio.jpg" alt="" aria-hidden="true" loading="lazy" width="1080" height="1920">
+      <img src="img/dibujo-juey.jpg" alt="" aria-hidden="true" loading="lazy" width="1440" height="1920">
+      <img src="img/cartelera-halftone.jpg" alt="" aria-hidden="true" loading="lazy" width="640" height="1136">
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__word" aria-label="Tostado"><span class="foot__ghost" aria-hidden="true">TOSTADO*</span><span aria-hidden="true">TOSTADO*</span></p>
+    <div class="foot__cols">
+      <div>
+        <p class="foot__h">Coffee + Breakfast + Lunch</p>
+        <p>Abierto todos los días<br>8am – 3pm</p>
+      </div>
+      <div>
+        <p class="foot__h">Locales</p>
+        <p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Tostado%20Calle%20Condado%20San%20Juan">Calle Condado</a><br>
+        <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Tostado%20Calle%20Lo%C3%ADza%20San%20Juan">Calle Loíza</a><br>
+        <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Tostado%20Puerta%20de%20Tierra%20San%20Juan">Puerta de Tierra</a><br>
+        <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Tostado%20Galer%C3%ADa%20San%20Patricio%20Guaynabo">Galería San Patricio</a></p>
+      </div>
+      <div>
+        <p class="foot__h">Escríbenos</p>
+        <p><a href="tel:+17877278005">787-727-8005</a><br><a href="mailto:tostado.pr@gmail.com">tostado.pr@gmail.com</a><br><a href="https://www.instagram.com/tostadopr/" target="_blank" rel="noopener">@tostadopr</a></p>
+      </div>
+    </div>
+    <p class="foot__credit">Sitio de muestra hecho por Seba para Tostado.</p>
+  </div>
+</footer>
+
+<!-- mobile sticky action bar -->
+<nav class="actionbar glass-dark" aria-label="Acciones rápidas">
+  <a href="tel:+17877278005"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Llamar</a>
+  <a class="actionbar__main" href="#locales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z M12 12.2a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>Cómo llegar</a>
+  <a href="https://www.instagram.com/tostadopr/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg>Instagram</a>
+</nav>
+
+<script src="main.js"></script>
+</body>
+</html>
