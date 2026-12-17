@@ -8,8 +8,8 @@
 
   /* ---------------- Live open / closed, Puerto Rico time ---------------- */
   // 0 = domingo ... 6 = sábado. [open, close] in minutes from midnight.
-  // From their Instagram bio: Lun-Sáb 9:00am-5:00pm, Dom 9:00am-3:00pm.
-  var HOURS = { 0: [540, 900], 1: [540, 1020], 2: [540, 1020], 3: [540, 1020], 4: [540, 1020], 5: [540, 1020], 6: [540, 1020] };
+  // From their Instagram bio: Lun-Sáb 9:00am-5:00pm, Dom 10:00am-3:00pm (auto-reply 2026-12-17).
+  var HOURS = { 0: [600, 900], 1: [540, 1020], 2: [540, 1020], 3: [540, 1020], 4: [540, 1020], 5: [540, 1020], 6: [540, 1020] };
   var DAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
   var WD = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
 
@@ -67,7 +67,7 @@
       var on = s.state !== 'closed';
       pole.classList.toggle('on', on);
       pole.classList.toggle('off', !on);
-      if (note) note.textContent = on ? 'El poste está girando: estamos abiertos.' : 'Poste apagado. Vuelve a girar a las 9:00 am.';
+      if (note) note.textContent = on ? 'El poste está girando: estamos abiertos.' : 'Poste apagado. Vuelve a girar cuando abrimos.';
     }
   }
   try { paint(); setInterval(paint, 60000); } catch (e) { /* keep the static hours text */ }
